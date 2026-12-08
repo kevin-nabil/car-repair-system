@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}My Jobs{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">My Assigned Jobs</h1>
+{% if jobs %}
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr><th>Job</th><th>Customer</th><th>Car</th><th>Service</th><th>Date / slot</th><th>Status</th><th></th></tr></thead>
+  <tbody>{% for j in jobs %}
+    <tr><td>#{{ j.order_id }}</td><td>{{ j.customer_name }}</td><td>{{ j.brand }} {{ j.model }}<br><small class="text-muted">{{ j.plate_number }}</small></td>
+      <td>{{ j.service_type }}</td><td>{{ j.booking_date }}<br><small>{{ j.time_slot }}</small></td><td>{{ status_badge(j.status) }}</td>
+      <td><a class="btn btn-sm btn-primary" href="{{ url_for('mechanic.job', order_id=j.order_id) }}">Open</a></td></tr>
+  {% endfor %}</tbody></table></div>
+{% else %}<div class="alert alert-info">No jobs are assigned to you right now.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block content %}
+<h1 class="h3 mb-4">Welcome, {{ current_user.name }}</h1>
+<div class="row g-3 mb-4">
+  <div class="col-sm-4"><div class="card stat"><div class="card-body"><div class="stat-num">{{ cars|length }}</div>My cars</div></div></div>
+  <div class="col-sm-4"><div class="card stat"><div class="card-body"><div class="stat-num">{{ bookings|length }}</div>My bookings</div></div></div>
+  <div class="col-sm-4"><div class="card stat"><div class="card-body"><div class="stat-num">{{ invoices|selectattr('is_paid','equalto',0)|list|length }}</div>Unpaid invoices</div></div></div>
+</div>
+<div class="d-flex gap-2 mb-4 flex-wrap">
+  <a class="btn btn-primary" href="{{ url_for('customer.book') }}">Book a repair</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('customer.cars') }}">Add / view cars</a>
+</div>
+<h2 class="h5">Latest repairs</h2>
+{% if bookings %}
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr><th>Car</th><th>Service</th><th>Date</th><th>Booking</th><th>Repair</th></tr></thead>
+  <tbody>{% for b in bookings[:5] %}
+    <tr><td>{{ b.brand }} {{ b.model }} ({{ b.plate_number }})</td><td>{{ b.service_type }}</td>
+        <td>{{ b.booking_date }} {{ b.time_slot }}</td><td>{{ status_badge(b.status) }}</td>
+        <td>{% if b.repair_status %}{{ status_badge(b.repair_status) }}{% else %}<span class="text-muted">-</span>{% endif %}</td></tr>
+  {% endfor %}</tbody></table></div>
+{% else %}<p class="text-muted">No bookings yet.</p>{% endif %}
+{% endblock %}

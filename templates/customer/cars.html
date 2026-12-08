@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My Cars{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">My Cars</h1>
+<div class="row g-4">
+  <div class="col-lg-4"><div class="card shadow-sm"><div class="card-body">
+    <h2 class="h5">Add a car</h2>
+    <form method="post" novalidate>
+      <div class="mb-2"><label class="form-label" for="plate_number">Plate number</label><input class="form-control" id="plate_number" name="plate_number" required></div>
+      <div class="mb-2"><label class="form-label" for="brand">Brand</label><input class="form-control" id="brand" name="brand" required></div>
+      <div class="mb-2"><label class="form-label" for="model">Model</label><input class="form-control" id="model" name="model" required></div>
+      <div class="mb-3"><label class="form-label" for="year">Year</label><input class="form-control" id="year" name="year" type="number"></div>
+      <button class="btn btn-primary w-100" type="submit">Add car</button>
+    </form></div></div></div>
+  <div class="col-lg-8">
+    {% if cars %}<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Plate</th><th>Brand</th><th>Model</th><th>Year</th></tr></thead>
+      <tbody>{% for c in cars %}<tr><td>{{ c.plate_number }}</td><td>{{ c.brand }}</td><td>{{ c.model }}</td><td>{{ c.year or '-' }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="text-muted">You have not added a car yet.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

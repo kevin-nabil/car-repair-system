@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">My Invoices</h1>
+{% if invoices %}
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr><th>Invoice</th><th>Car</th><th>Service</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+  <tbody>{% for i in invoices %}
+    <tr><td>#{{ i.invoice_id }}</td><td>{{ i.brand }} {{ i.model }} ({{ i.plate_number }})</td><td>{{ i.service_type }}</td>
+      <td>{{ i.issue_date }}</td><td>{{ '%.2f'|format(i.amount) }} EGP</td>
+      <td>{% if i.is_paid %}<span class="badge bg-success">Paid</span>{% else %}<span class="badge bg-warning text-dark">Unpaid</span>{% endif %}</td>
+      <td>{% if not i.is_paid %}<form method="post" action="{{ url_for('customer.pay', invoice_id=i.invoice_id) }}"><button class="btn btn-sm btn-success">Pay now</button></form>{% endif %}</td></tr>
+  {% endfor %}</tbody></table></div>
+{% else %}<p class="text-muted">No invoices yet. An invoice appears when your repair is completed.</p>{% endif %}
+{% endblock %}

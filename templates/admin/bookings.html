@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Booking Requests{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Booking Requests</h1>
+{% if bookings %}
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr><th>#</th><th>Customer</th><th>Car</th><th>Service</th><th>Date / slot</th><th>Assign mechanic</th><th></th></tr></thead>
+  <tbody>{% for b in bookings %}
+    <tr><td>{{ b.booking_id }}</td><td>{{ b.customer_name }}</td><td>{{ b.brand }} {{ b.model }}<br><small class="text-muted">{{ b.plate_number }}</small></td>
+      <td>{{ b.service_type }}</td><td>{{ b.booking_date }}<br><small>{{ b.time_slot }}</small></td>
+      <td><form method="post" action="{{ url_for('admin.approve', booking_id=b.booking_id) }}" class="d-flex gap-2">
+        <select class="form-select form-select-sm" name="mechanic_id" aria-label="Mechanic">
+          {% for m in mechanics %}<option value="{{ m.user_id }}">{{ m.name }}</option>{% endfor %}</select>
+        <button class="btn btn-sm btn-success">Approve</button></form></td>
+      <td><form method="post" action="{{ url_for('admin.reject', booking_id=b.booking_id) }}"><button class="btn btn-sm btn-outline-danger">Reject</button></form></td></tr>
+  {% endfor %}</tbody></table></div>
+{% else %}<div class="alert alert-info">No bookings are waiting for review.</div>{% endif %}
+{% endblock %}

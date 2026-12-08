@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">My Bookings and Repair Status</h1>
+{% if bookings %}
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr><th>#</th><th>Car</th><th>Service</th><th>Date / slot</th><th>Booking status</th><th>Repair status</th><th>Mechanic notes</th></tr></thead>
+  <tbody>{% for b in bookings %}
+    <tr><td>{{ b.booking_id }}</td><td>{{ b.brand }} {{ b.model }}<br><small class="text-muted">{{ b.plate_number }}</small></td>
+      <td>{{ b.service_type }}</td><td>{{ b.booking_date }}<br><small>{{ b.time_slot }}</small></td>
+      <td>{{ status_badge(b.status) }}{% if b.status == 'Pending' %}<br><small class="text-muted">Waiting for admin approval</small>{% endif %}</td>
+      <td>{% if b.repair_status %}{{ status_badge(b.repair_status) }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
+      <td>{{ b.repair_notes or '' }}</td></tr>
+  {% endfor %}</tbody></table></div>
+{% else %}<p class="text-muted">No bookings yet. <a href="{{ url_for('customer.book') }}">Book your first repair</a>.</p>{% endif %}
+{% endblock %}

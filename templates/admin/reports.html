@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Reports</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body"><h2 class="h6">Bookings</h2>
+    Total {{ stats.bookings }}<br>Pending {{ stats.pending_bookings }} / Approved {{ stats.approved_bookings }} / Rejected {{ stats.rejected_bookings }}</div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><h2 class="h6">Repairs</h2>
+    Pending {{ stats.orders_pending }} / In progress {{ stats.orders_in_progress }} / Completed {{ stats.orders_completed }}</div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><h2 class="h6">Revenue (EGP)</h2>
+    Paid {{ '%.2f'|format(stats.revenue_paid) }}<br>Unpaid {{ '%.2f'|format(stats.revenue_unpaid) }}</div></div></div>
+</div>
+{% if stats.low_stock %}<div class="alert alert-warning"><strong>Low stock:</strong>
+  {% for p in stats.low_stock %}{{ p.name }} ({{ p.quantity_in_stock }}){% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+<h2 class="h5">All invoices</h2>
+{% if invoices %}<div class="table-responsive"><table class="table table-striped">
+  <thead><tr><th>#</th><th>Customer</th><th>Car</th><th>Service</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+  <tbody>{% for i in invoices %}<tr><td>{{ i.invoice_id }}</td><td>{{ i.customer_name }}</td><td>{{ i.plate_number }}</td><td>{{ i.service_type }}</td>
+    <td>{{ i.issue_date }}</td><td>{{ '%.2f'|format(i.amount) }}</td><td>{{ 'Paid' if i.is_paid else 'Unpaid' }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="text-muted">No invoices yet.</p>{% endif %}
+{% endblock %}

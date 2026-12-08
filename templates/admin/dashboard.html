@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Admin Dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="stat-num">{{ pending }}</div>Bookings waiting</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="stat-num">{{ stats.orders_in_progress }}</div>Repairs in progress</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="stat-num">{{ stats.orders_completed }}</div>Repairs completed</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="stat-num">{{ '%.0f'|format(stats.revenue_paid) }}</div>Paid revenue (EGP)</div></div></div>
+</div>
+<div class="d-flex gap-2 flex-wrap">
+  <a class="btn btn-primary" href="{{ url_for('admin.bookings') }}">Review bookings</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.parts') }}">Spare parts</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.users') }}">Users</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.reports') }}">Reports</a>
+</div>
+{% endblock %}
